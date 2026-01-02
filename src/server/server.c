@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/socket.h>
+#include <unistd.h>
 
 struct Server server_constructor(int domain, int service, int protocol,
                                  u_long interface, int port, int backlog,
@@ -38,4 +39,12 @@ struct Server server_constructor(int domain, int service, int protocol,
   server.launch = launch;
 
   return server;
+}
+
+void destroy_server(struct Server *server) {
+  if (!server) {
+    perror("server is already closed\n");
+    return;
+  }
+  close(server->sock);
 }
