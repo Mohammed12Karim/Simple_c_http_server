@@ -8,16 +8,22 @@
 
 #define RESPONSE_DEFAULT_SIZE Mib(5)
 
-struct Response {
+typedef struct Response {
 
   char status[10];
   HTTP_METHODS method;
 
   int status_number;
   char *host;
-};
+} Response;
 
-struct Response *response_create(int http_version, int status_code, char* reason_phrase);
+typedef struct {
+  int err;
+  Response *response;
+} Response_Result;
+
+struct Response *response_create(int http_version, int status_code,
+                                 char *reason_phrase);
 
 string response_to_string(struct Response *response);
 

@@ -23,4 +23,12 @@ typedef struct string {
   char *str;
 } string;
 
+string *create_string(char* str, u64 len);
+void clean_string(string);
+
+
+
+
+// string SERVER_MAIN_DIR;
+
 #endif
