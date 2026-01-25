@@ -67,11 +67,12 @@ void launch(struct Server *server) {
   }
 }
 
-int main() {
-  struct Server server =
-      server_constructor(AF_INET, SOCK_STREAM, 0, INADDR_ANY, 3024, 10, launch);
-
-  server.launch(&server);
-
-  return 0;
-}
+//
+// int main() {
+//   struct Server server =
+//       server_constructor(AF_INET, SOCK_STREAM, 0, INADDR_ANY, 3024, 10, launch);
+//
+//   server.launch(&server);
+//
+//   return 0;
+// }

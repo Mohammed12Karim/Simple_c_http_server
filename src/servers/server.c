@@ -22,7 +22,7 @@ void *unsupported();
 
 struct Server server_constructor(int domain, int service, int protocol,
                                  u_long interface, int port, int backlog,
-                                 void (*launch)(struct Server *server)) {
+                                 void *(*launch)(struct Server *server)) {
   struct Server server;
   server.domain = domain;
   server.service = service;
@@ -71,8 +71,6 @@ void destroy_server(struct Server *server) {
   }
   return;
 }
-
-
 
 /*
  * Private methods:

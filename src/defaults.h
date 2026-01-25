@@ -1,5 +1,5 @@
 #ifndef SERVER_DEFAULTS_H
-#define  SERVER_DEFAULTS_H
+#define SERVER_DEFAULTS_H
 
 #define Min(x, y) (x < y) ? x : y
 #define Max(x, y) (x > y) ? x : y
@@ -23,11 +23,12 @@ typedef struct string {
   char *str;
 } string;
 
-string *create_string(char* str, u64 len);
+string *create_string(char *str, u64 len);
 void clean_string(string);
 
+string ROOT_DIR;
 
-
+void set_app_envirements();
 
 // string SERVER_MAIN_DIR;
 
