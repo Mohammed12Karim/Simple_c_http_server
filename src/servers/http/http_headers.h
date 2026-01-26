@@ -1,7 +1,7 @@
 #ifndef SERVER_SERVER_HTTP_HEADERS_H
 #define SERVER_SERVER_HTTP_HEADERS_H
 
-#include "../defaults.h"
+#include "../../defaults.h"
 
 #include <stddef.h>
 

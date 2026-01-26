@@ -1,8 +1,8 @@
 #ifndef SERVER_SERVER_URI_H
 #define SERVER_SERVER_URI_H
 
-#include "../defaults.h"
-#include "../structures/binary_tree.h"
+#include "../../defaults.h"
+#include "../../structures/binary_tree.h"
 #include "http_methods.h"
 #include <stddef.h>
 #include <stdint.h>

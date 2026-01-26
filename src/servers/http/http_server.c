@@ -1,7 +1,7 @@
 #include "http_server.h"
+#include "../server.h"
 #include "request.h"
 #include "response.h"
-#include "server.h"
 #include <stdlib.h>
 
 /*
@@ -30,14 +30,15 @@ void handle_unspported_http_version(Server *server, Request *request);
  * Public Definitions:
  */
 
-Server *create_http_server() {
-  Server *server = calloc(1, sizeof(Server));
-  *server = server_constructor(AF_INET, SOCK_STREAM, 0, INADDR_ANY, 4456, 50,
-                               launch_http_server);
+Http_Server *create_http_server() {
+  Http_Server *server = calloc(1, sizeof(Server));
+  server->server = server_constructor(AF_INET, SOCK_STREAM, 0, INADDR_ANY, 4456,
+                                      50, launch_http_server);
   return server;
 }
 
-int8_t server_transfer_all_server_uri(struct Server *dest, struct Server *src) {
+int8_t server_transfer_all_server_uri(struct Http_Server *dest,
+                                      struct Http_Server *src) {
   if (!dest || !src) {
     return -1;
   }
@@ -49,7 +50,7 @@ int8_t server_transfer_all_server_uri(struct Server *dest, struct Server *src) {
   return 0;
 }
 
-REQUEST_HANDLER uri_get_url_handler(struct Server *server, URI *uri,
+REQUEST_HANDLER uri_get_url_handler(struct Http_Server *server, URI *uri,
                                     struct URI_MAP_ATTR *attr) {
   if (!server || !server->server_uri.head) {
     return NULL;
@@ -75,7 +76,7 @@ REQUEST_HANDLER uri_get_url_handler(struct Server *server, URI *uri,
   return node->handler;
 }
 
-int8_t uri_set_url_handler(struct Server *server, URI *uri,
+int8_t uri_set_url_handler(struct Http_Server *server, URI *uri,
                            Response_Result *(*fp)(struct Request *request),
                            struct URI_MAP_ATTR *attr) {
   if (!server || server->server_uri.head == NULL) {
@@ -102,7 +103,8 @@ int8_t uri_set_url_handler(struct Server *server, URI *uri,
   return 0;
 }
 
-Response_Result *handle_request(struct Server *server, Request_Result *result) {
+Response_Result *handle_request(struct Http_Server *server,
+                                Request_Result *result) {
 
   if (result->err != 0) {
     handle_result_err(result);

@@ -1,7 +1,7 @@
 #ifndef SERVER_RESPONSE_H
 #define SERVER_RESPONSE_H
 
-#include "../defaults.h"
+#include "../../defaults.h"
 #include "http_methods.h"
 
 #define RESPONSE_MAX_SIZE Mib(20)

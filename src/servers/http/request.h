@@ -1,7 +1,7 @@
 #ifndef SERVER_REQUEST_H
 #define SERVER_REQUEST_H
 
-#include "../defaults.h"
+#include "../../defaults.h"
 #include "http_headers.h"
 #include "http_methods.h"
 #include "response.h"
